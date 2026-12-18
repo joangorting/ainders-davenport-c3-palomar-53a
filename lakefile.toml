@@ -1,0 +1,28 @@
+name = "davenport_c53_palomar"
+version = "0.2.0"
+description = "Lean 4 proof that Tao's optimization constant C_53 is at most 461/142"
+license = "MIT"
+keywords = ["math", "zero-sum", "davenport-constant"]
+defaultTargets = ["DavenportC53", "Solution"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "fc4f59e577feb1a4956671bc04ac18aaaf8cd842"
+
+[[lean_lib]]
+name = "DavenportC53"
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]

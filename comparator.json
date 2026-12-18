@@ -1,0 +1,13 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Constant53.c53_lower_bound",
+    "Constant53.c53_le_461_div_142",
+    "Constant53.c53_lt_13_div_4",
+    "Constant53.c53_upper_bound"
+  ],
+  "definition_names": [],
+  "permitted_axioms": ["propext", "Quot.sound", "Classical.choice"],
+  "enable_nanoda": true
+}

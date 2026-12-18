@@ -1,0 +1,202 @@
+version: "v0.4"
+
+project:
+  name: "A uniform upper bound for the normalized rank-three Davenport constant"
+  description: >-
+    The Davenport constant D(G) is the smallest length forcing a nonempty
+    zero-sum subsequence in every sequence of elements of G. For integers n >= 2
+    let C_53 be the supremum of (D((Z/nZ)^3) - 1)/(n - 1). We prove
+    3 <= C_53 <= 461/142 < 13/4 = 3.25, together with the
+    weaker upper bound C_53 <= 4 from the source challenge. At n = 143 the
+    proof gives D(C_143^3) <= 462, covering the sole case left outside
+    the earlier pointwise bound below 13/4. The proof does not establish
+    equality at n = 143 or determine whether C_53 = 3.
+  authors: ["Anders Houlberg"]
+  responsible_maintainers: ["Anders Houlberg"]
+  license: MIT
+
+classification:
+  arxiv: [math.NT, math.CO]
+  msc2020: [11B30, 11B75]
+
+sources:
+  - title: "Optimization problems, constant 53a, Davenport constant for C_n^3"
+    type: web post
+    id: "https://teorth.github.io/optimizationproblems/constants/53a.html"
+    relationship: background
+    note: "Records the normalized supremum C_53 and the history of prior upper bounds."
+  - title: "Sharpened Upper Bounds for the Davenport Constant C_53 of C_n^3: A Machine-Verified Proof of C_53 <= 56/17"
+    type: paper
+    authors: ["Chucheng Xiang"]
+    id: "https://doi.org/10.5281/zenodo.25004522"
+    relationship: adapts
+    note: "Earlier uniform upper bound 56/17 and foundational proof architecture adapted here."
+  - title: "Improved Uniform Upper Bounds for the Davenport Constant C_53 of C_n^3 via Two-Pack Steinitz-Exchange Interpolation, Quadric Multiplicity Absorption, and Eight-Core Saturation"
+    type: paper
+    authors: ["Lluís Eriksson"]
+    id: "https://airr.science/papers/ARR-2026-0X5MY2WQD59SBS8A/"
+    relationship: adapts
+    note: "Earlier uniform upper bound 62/19, two-pack Steinitz-exchange interpolation, and p = 5 certificate structure adapted here."
+  - title: "A Uniform Upper Bound C_53 <= 231/71 for the Rank-Three Davenport Constant and Sub-13/4 Bounds Away from n = 143"
+    type: paper
+    authors: ["Anders Houlberg"]
+    id: "https://doi.org/10.5281/zenodo.25334452"
+    relationship: adapts
+    author_endorsement: participated
+    note: "Author's earlier 53a v1.0.0 work establishing C_53 <= 231/71 and proving (D(C_n^3) - 1)/(n - 1) <= 123/38 for n >= 2 other than 143. The present formalization lowers A(11) from 56 to 55 and retains A(7) = 30 to prove C_53 <= 461/142 < 13/4 unconditionally."
+  - title: "A short zero-sum lemma for the rank-three Davenport constant"
+    type: web post
+    authors: ["Devin Wright"]
+    id: "https://github.com/d3lefts/d3lefts/tree/3f2d5f2d8e8a9808b32c751ff92968b620ca7514/research/optimization-constants/2026-12-16/53a"
+    relationship: background
+    note: "Prior Tao table entry (NW2026-53a, 463/142, starred). Wright's 79-to-9 zero-sum lemma s_{<= 9}(C_7^3) <= 79 is proved in Lean here as DavenportC53.sLeConstant_seven_9_le without taking it as a hypothesis."
+  - title: "53a, independent 231/71 contribution (PR 1092)"
+    type: web post
+    authors: ["N. Tiruviluamala"]
+    id: "https://github.com/teorth/optimizationproblems/pull/1092"
+    relationship: background
+    note: "Independent contribution proposing the prior upper bound 231/71 = 462/142."
+  - title: "Zero-sum problems in finite abelian groups: A survey"
+    type: article
+    authors: ["Weidong Gao", "Alfred Geroldinger"]
+    id: "https://doi.org/10.1016/j.exmath.2006.07.002"
+    relationship: background
+    note: "Survey reference for the lower bound 3 <= C_53 cited in the source challenge."
+  - title: "An upper bound for the Davenport constant of C_n^3"
+    type: paper
+    authors: ["Max Grinsztajn"]
+    id: "https://github.com/maaxgrin/davenport-cn3-bound/blob/main/davenport_cn3_bound.pdf"
+    relationship: background
+    note: "Source of the weaker upper bound C_53 <= 4 in the challenge, which follows here from C_53 <= 461/142."
+
+related_formalizations:
+  - id: "https://github.com/xccElephant/davenport-c53-lean/tree/e4b3504d00e5fd0be5e4bfd9a301fb6e8edc7e8d"
+    relationship: builds-on
+    note: "MIT-licensed Lean 4 proof infrastructure for the earlier 56/17 bound (verified upstream commit e4b3504d00e5fd0be5e4bfd9a301fb6e8edc7e8d; Lean sources match initial v1.0.0 commit 15f8cb1e0be91ef75739517fa2cdecaa00665eda)."
+  - id: "https://github.com/lluiseriksson/davenport-c53-steinitz/tree/0ecb48741c3068a0140c70d56362acf8285ad379"
+    relationship: adapts
+    note: "MIT-licensed Lean 4 formalization for the earlier 62/19 bound, including EtaFiveCert.lean (verified upstream v1.0.3 commit 0ecb48741c3068a0140c70d56362acf8285ad379)."
+  - id: "https://github.com/google-deepmind/formal-conjectures/pull/9075"
+    relationship: adapts
+    note: "Three Constant53 definitions and two challenge statements (c53_lower_bound, c53_upper_bound), Apache-2.0. Reference head commit 5073b51bc77aecad714ec80d65910db1a14c2616."
+  - id: "https://doi.org/10.5281/zenodo.25334452"
+    relationship: supersedes
+    note: "Prior published 53a v1.0.0 release (C_53 <= 231/71) by Anders Houlberg; superseded in bound strength by this unconditional 461/142 < 13/4 formalization."
+
+status:
+  scope: >-
+    Four inequalities are compared between Challenge and Solution:
+    Constant53.c53_lower_bound (3 <= C53), Constant53.c53_le_461_div_142
+    (C53 <= 461/142), Constant53.c53_lt_13_div_4 (C53 < 13/4), and
+    Constant53.c53_upper_bound (C53 <= 4). The four deliberate proof stubs in
+    Challenge.lean are excluded from the Solution counts below. Neither
+    equality at n = 143 nor the conjecture C_53 = 3 is asserted, and the
+    open exact-value question from Formal Conjectures PR 9075 is omitted.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+
+automation:
+  methods:
+    - method: agent
+      models: ["Neon (project alias, Antigravity CLI)"]
+      framework: "Antigravity CLI"
+      tool_setup: >-
+        Human-directed Lean 4.36.0 formalization, proof engineering, finite
+        certificate construction and kernel-decide integration, strict
+        lake --wfail builds, leanchecker --fresh replay, and local diagnostic
+        exports via leanexport/nanoda_bin/con-ron.
+    - method: agent
+      models: ["claude-fable-5-2"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Independent blind pre-RC1 Lean and mathematical audit identifying a
+        nanoda_bin memory blocker in DavenportC53/EtaFive47.lean
+        (sat8_canon_contradiction) and recommending the direct proof rewrite
+        and cleanup applied in RC1.
+    - method: agent
+      models: ["claude-opus-5-5"]
+      framework: "Claude Code"
+      tool_setup: >-
+        Earlier independent hostile mathematical audit of the Reserve143
+        paper descent argument (A(11) = 55 and A(7) = 30) prior to Lean
+        formalization.
+    - method: agent
+      models: ["OpenAI ChatGPT (project alias: External Astra Pro)"]
+      framework: "Independent Linux x86-64 review harness"
+      tool_setup: >-
+        Independent Linux x86-64 verification of RC1 using Lean 4.36.0,
+        PalomarSubmission metadata/license checks, Comparator, con-ron
+        (Lean 4.37.0-rc2), NanoDa 0.4.17, leanchecker --fresh, and independent
+        Python rational verification (kontrol53.py). Diagnosed the
+        normalizedDavenport NeZero omega proof-name mismatch, the MIT/Apache
+        license split, the missing formalization.yaml, and bibliography/wording
+        corrections applied in RC2.
+  spend_usd: "subscription-based usage"
+  notes: >-
+    Directed, reviewed, and maintained by Anders Houlberg (ORCID
+    0009-0001-5943-3957, anders@ainders.dk, Ainders Math Lab, Copenhagen).
+    All proof terms are machine-checked by Lean 4.36.0 with zero sorry in
+    Solution, zero native_decide/ofReduceBool/unsafe/partial/extern, and only
+    the three standard axioms [propext, Classical.choice, Quot.sound].
+
+review:
+  status: "agent-reviewed"
+  reviewers:
+    - "Anders Houlberg (human direction and review)"
+    - "claude-opus-5-5 (pre-formalization mathematical audit)"
+    - "claude-fable-5-2 (pre-RC1 blind Lean audit)"
+    - "External Astra Pro (Linux x86-64 RC1 review)"
+  notes: >-
+    Pre-RC1 underwent a blind hostile audit by claude-fable-5-2; all major,
+    minor, and cleanup findings were reconciled in RC1. RC1 underwent
+    independent Linux x86-64 verification by External Astra Pro, which
+    checked the Lean proofs and identified three submission
+    blockers (Comparator NeZero helper-name alignment in normalizedDavenport,
+    clean MIT license separation, and this formalization.yaml) plus minor
+    citation and wording fixes. RC2 incorporates all of those fixes and was
+    rebuilt cleanly and re-verified locally on Lean 4.36.0 (lake --wfail
+    build, Fidelity.lean, CheckAxioms.lean, kontrol53.py, leanchecker
+    --fresh, lean4export/nanoda_bin, and local Comparator/con-ron checks).
+    Local diagnostic runs do not constitute official Palomar registry
+    acceptance or journal peer review.
+
+fidelity:
+  divergences: >-
+    The FormalConjecturesUtil import, upstream attributes, and the open
+    exact-value question from Formal Conjectures PR 9075 are omitted.
+    In both Challenge.lean and DavenportC53/Statement.lean, the NeZero n
+    witness inside normalizedDavenport uses the explicit term
+    Nat.ne_of_gt (Nat.lt_of_lt_of_le (Nat.zero_lt_succ 1) hn) instead of
+    by omega so that both modules export identical auxiliary declarations
+    for Comparator; the separate review test Fidelity.lean verifies definitional equality (rfl)
+    of normalizedDavenport and C53 against the original omega formulation.
+    The two stronger bounds (c53_le_461_div_142 and c53_lt_13_div_4) are
+    additions beyond PR 9075.
+
+alignment:
+  namespace: Constant53
+  statements:
+    - source: "Formal Conjectures PR 9075, lower bound"
+      lean: Constant53.c53_lower_bound
+      module: Solution
+      status: proved
+    - source: "Main uniform upper bound, C_53 <= 461/142"
+      lean: Constant53.c53_le_461_div_142
+      module: Solution
+      status: proved
+    - source: "Strict corollary below 13/4"
+      lean: Constant53.c53_lt_13_div_4
+      module: Solution
+      status: proved
+    - source: "Formal Conjectures PR 9075, weaker upper bound C_53 <= 4"
+      lean: Constant53.c53_upper_bound
+      module: Solution
+      status: proved
+
+acknowledgements: >-
+  Human author and responsible submitter: Anders Houlberg
+  (ORCID 0009-0001-5943-3957, anders@ainders.dk, Ainders Math Lab,
+  Copenhagen). Built on Lean 4.36.0 and Mathlib4, with MIT-licensed proof
+  infrastructure from Chucheng Xiang and Lluís Eriksson and Apache-2.0
+  definitions/statements from Formal Conjectures PR 9075.
