@@ -83,3 +83,7 @@ proves $s_{\le 9}(C_7^3) \le 79$. This package proves the same lemma in Lean as
 [Houlberg](https://github.com/teorth/optimizationproblems/pull/1084) and
 [Tiruviluamala](https://github.com/teorth/optimizationproblems/pull/1092) proposed
 $231/71 = 462/142$ in two separate contributions. The bound proved here improves it by $1/142$.
+
+## AI-Assisted Research & Verification Disclosure
+
+This work was conducted by **Anders Houlberg** (Research Lead, Ainders Math Lab, Copenhagen, Denmark) using Ainders Math Lab's AI-assisted mathematical research and formal-verification workflow, covering literature analysis, search-heuristic engineering, formalization, code synthesis, and independent multi-model adversarial review. Every mathematical claim and certificate in this repository is independently machine-checked by formal proof kernels and/or deterministic external verifiers, and the human author takes full responsibility for the release.
